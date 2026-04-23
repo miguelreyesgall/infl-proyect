@@ -1,0 +1,115 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+html, body, #root {
+  height: 100%;
+  min-height: 100vh;
+  background: #080C0E;
+}
+
+body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ==== scrollbar ==== */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: #0F1519; }
+::-webkit-scrollbar-thumb { background: #1E2A30; border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: #2A3A42; }
+
+/* ==== background grid ==== */
+.bg-grid {
+  background-image:
+    linear-gradient(rgba(0, 211, 127, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 211, 127, 0.05) 1px, transparent 1px);
+  background-size: 40px 40px;
+  animation: grid-drift 20s linear infinite;
+}
+
+/* ==== accent border gradient ==== */
+.accent-border {
+  position: relative;
+}
+.accent-border::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  padding: 1px;
+  border-radius: inherit;
+  background: linear-gradient(135deg, rgba(0, 211, 127, 0.5), rgba(0, 211, 127, 0), rgba(0, 211, 127, 0.2));
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+/* ==== terminal blink ==== */
+@keyframes blink {
+  0%, 50% { opacity: 1; }
+  51%, 100% { opacity: 0; }
+}
+.cursor-blink::after {
+  content: '▋';
+  color: #00D37F;
+  margin-left: 2px;
+  animation: blink 1s infinite;
+}
+
+/* ==== floating particles ==== */
+@keyframes float-up {
+  0% { transform: translateY(100vh); opacity: 0; }
+  10%, 90% { opacity: 0.6; }
+  100% { transform: translateY(-10vh); opacity: 0; }
+}
+.particle {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  background: #00D37F;
+  border-radius: 9999px;
+  box-shadow: 0 0 6px #00D37F;
+  animation: float-up linear infinite;
+}
+
+/* ==== shimmer for loaders ==== */
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+.shimmer {
+  background: linear-gradient(90deg, #141B20 0%, #1E2A30 50%, #141B20 100%);
+  background-size: 200% 100%;
+  animation: shimmer 1.6s linear infinite;
+}
+
+/* ==== certificate print ==== */
+@keyframes print-down {
+  0% { clip-path: inset(0 0 100% 0); }
+  100% { clip-path: inset(0 0 0 0); }
+}
+.animate-print {
+  animation: print-down 2.4s ease-out forwards;
+}
+
+/* ==== stamp ==== */
+@keyframes stamp {
+  0% { transform: scale(3) rotate(-20deg); opacity: 0; }
+  60% { transform: scale(1) rotate(-10deg); opacity: 1; }
+  100% { transform: scale(1) rotate(-6deg); opacity: 1; }
+}
+.animate-stamp {
+  animation: stamp 0.8s cubic-bezier(0.2, 0.9, 0.4, 1.2) forwards;
+}
+
+/* ==== counter pulse ==== */
+@keyframes count-pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.04); }
+}
+.animate-count { animation: count-pulse 0.4s ease-out; }
